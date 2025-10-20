@@ -1,0 +1,215 @@
+<!--
+  USERS.COMPONENT.HTML - Users Demo Template
+  
+  This template demonstrates traditional Angular patterns including:
+  - Observable streams with async pipe
+  - Loading states and error handling
+  - Service data integration
+  - User interaction and event handling
+  
+  Key Angular features demonstrated:
+  - Async pipe for observable subscriptions
+  - Loading state display with @if
+  - Error handling and user feedback
+  - Event binding with (click), (input)
+  - Property binding with [class], [disabled]
+  - Template expressions and method calls
+  - Modal/dialog functionality
+  - Search functionality with reactive forms
+  
+  Related files:
+  - users.component.ts: Component class with user logic
+  - users.component.sass: Styles for the users interface
+  - user.service.ts: Service that provides user data
+-->
+
+<div class="users-container">
+  <!-- Header section -->
+  <header class="users-header">
+    <h1 class="users-title">Angular HTTP & Services Demo</h1>
+    <p class="users-description">
+      This demo showcases traditional Angular patterns including HTTP client usage, service
+      dependency injection, and observable-based reactive programming. Data is fetched from the
+      JSONPlaceholder API.
+    </p>
+  </header>
+
+  <!-- Search and controls section -->
+  <section class="controls-section">
+    <div class="controls-grid">
+      <!-- Search functionality -->
+      <div class="search-group">
+        <label for="search-input">Search Users:</label>
+        <div class="search-input-group">
+          <input
+            id="search-input"
+            type="text"
+            [value]="searchQuery()"
+            (input)="onSearchChange($event)"
+            placeholder="Search by name, email, or username..."
+            class="search-input"
+          />
+          <button
+            class="clear-search-button"
+            (click)="clearSearch()"
+            [disabled]="!searchQuery()"
+            type="button"
+            title="Clear search"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Refresh button -->
+      <div class="refresh-group">
+        <button class="refresh-button" (click)="refreshUsers()" type="button">🔄 Refresh</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loading and error states -->
+  <section class="state-section">
+    <!-- Loading state -->
+    @if (loading$ | async; as loadingState) { @if (loadingState.isLoading) {
+    <div class="loading-state">
+      <div class="loading-spinner"></div>
+      <p>Loading users...</p>
+    </div>
+    }
+
+    <!-- Error state -->
+    @if (loadingState.error) {
+    <div class="error-state">
+      <div class="error-icon">⚠️</div>
+      <h3>Error Loading Users</h3>
+      <p>{{ loadingState.error }}</p>
+      <button class="retry-button" (click)="retryLoad()" type="button">Try Again</button>
+    </div>
+    } }
+  </section>
+
+  <!-- Users list -->
+  <section class="users-section">
+    <h2 class="section-title">Users List</h2>
+
+    <!-- Users grid -->
+    @if (users$ | async; as users) { @if (users.length > 0) {
+    <div class="users-grid">
+      @for (user of users; track user.id) {
+      <div class="user-card" (click)="selectUser(user)">
+        <!-- User avatar -->
+        <div class="user-avatar">
+          {{ getUserInitials(user) }}
+        </div>
+
+        <!-- User info -->
+        <div class="user-info">
+          <h3 class="user-name">{{ user.name }}</h3>
+          <p class="user-username">@{{ user.username }}</p>
+          <p class="user-email">{{ user.email }}</p>
+          <p class="user-company">{{ user.company.name }}</p>
+        </div>
+
+        <!-- User actions -->
+        <div class="user-actions">
+          <button
+            class="view-details-button"
+            (click)="selectUser(user); $event.stopPropagation()"
+            type="button"
+          >
+            View Details
+          </button>
+        </div>
+      </div>
+      }
+    </div>
+    } @else {
+    <div class="empty-state">
+      <div class="empty-icon">👥</div>
+      <h3>No users found</h3>
+      <p>
+        @if (searchQuery()) { No users match your search criteria. Try a different search term. }
+        @else { No users available. Please try refreshing the page. }
+      </p>
+    </div>
+    } }
+  </section>
+
+  <!-- User details modal -->
+  @if (showUserDetails && selectedUser) {
+  <div class="modal-overlay" (click)="closeUserDetails()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <!-- Modal header -->
+      <div class="modal-header">
+        <h2 class="modal-title">User Details</h2>
+        <button class="close-button" (click)="closeUserDetails()" type="button" title="Close">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal body -->
+      <div class="modal-body">
+        <!-- User basic info -->
+        <div class="user-details-section">
+          <div class="user-details-avatar">
+            {{ getUserInitials(selectedUser) }}
+          </div>
+          <div class="user-details-info">
+            <h3>{{ selectedUser.name }}</h3>
+            <p class="user-details-username">@{{ selectedUser.username }}</p>
+            <p class="user-details-email">{{ selectedUser.email }}</p>
+            <p class="user-details-phone">{{ selectedUser.phone }}</p>
+            <p class="user-details-website">{{ selectedUser.website }}</p>
+          </div>
+        </div>
+
+        <!-- User address -->
+        <div class="user-details-section">
+          <h4>Address</h4>
+          <p>{{ getUserAddress(selectedUser) }}</p>
+        </div>
+
+        <!-- User company -->
+        <div class="user-details-section">
+          <h4>Company</h4>
+          <p>{{ getUserCompany(selectedUser) }}</p>
+          <p class="company-bs">{{ selectedUser.company.bs }}</p>
+        </div>
+
+        <!-- User posts -->
+        <div class="user-details-section">
+          <h4>Recent Posts</h4>
+          @if (userPosts.length > 0) {
+          <div class="posts-list">
+            @for (post of userPosts; track post.id) {
+            <div class="post-item">
+              <h5 class="post-title">{{ post.title }}</h5>
+              <p class="post-body">{{ post.body }}</p>
+            </div>
+            }
+          </div>
+          } @else {
+          <p class="no-posts">Loading posts...</p>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+
+  <!-- Educational section -->
+  <section class="educational">
+    <div class="educational-card">
+      <h3>About HTTP & Services</h3>
+      <ul>
+        <li><strong>HttpClient</strong> - Service for making HTTP requests</li>
+        <li><strong>Observables</strong> - Reactive streams for handling async data</li>
+        <li><strong>Async Pipe</strong> - Automatically subscribes/unsubscribes to observables</li>
+        <li><strong>Dependency Injection</strong> - Services are injected into components</li>
+        <li><strong>Error Handling</strong> - Proper error handling with catchError</li>
+        <li><strong>Loading States</strong> - User feedback during async operations</li>
+      </ul>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,206 @@
+/**
+ * HOME.COMPONENT.SASS - Home Page Styles
+ * 
+ * This file contains styles specific to the home page component.
+ * It provides a modern, card-based layout with responsive design.
+ * 
+ * Key design features:
+ * - Card-based layout for feature sections
+ * - Responsive grid system
+ * - Modern typography and spacing
+ * - Interactive hover effects
+ * - Angular-themed color scheme
+ * 
+ * Related files:
+ * - home.component.html: Template that uses these styles
+ * - home.component.ts: Component that applies these styles
+ */
+
+/* Component container */
+.home-container
+  max-width: 1000px
+  margin: 0 auto
+  padding: 2rem 1rem
+
+/* Welcome section */
+.welcome-section
+  text-align: center
+  margin-bottom: 3rem
+  padding: 2rem
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)
+  border-radius: 12px
+  color: white
+
+.welcome-title
+  font-size: 2.5rem
+  font-weight: 700
+  margin-bottom: 1rem
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3)
+
+.welcome-description
+  font-size: 1.1rem
+  margin-bottom: 2rem
+  opacity: 0.9
+  line-height: 1.6
+
+.welcome-button
+  background-color: rgba(255, 255, 255, 0.2)
+  border: 2px solid white
+  color: white
+  padding: 0.75rem 1.5rem
+  border-radius: 25px
+  font-size: 1rem
+  font-weight: 600
+  cursor: pointer
+  transition: all 0.3s ease
+
+  &:hover
+    background-color: white
+    color: #667eea
+    transform: translateY(-2px)
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2)
+
+/* Features section */
+.features-section
+  margin-bottom: 3rem
+
+.section-title
+  font-size: 2rem
+  font-weight: 600
+  text-align: center
+  margin-bottom: 1rem
+  color: var(--text-primary, #212121)
+
+.section-description
+  text-align: center
+  color: var(--text-secondary, #757575)
+  margin-bottom: 2rem
+  font-size: 1.1rem
+
+/* Features grid */
+.features-grid
+  display: grid
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))
+  gap: 2rem
+  margin-top: 2rem
+
+/* Feature cards */
+.feature-card
+  background: var(--surface-color, #ffffff)
+  border-radius: 12px
+  padding: 2rem
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1)
+  transition: all 0.3s ease
+  border: 1px solid var(--border-color, #e0e0e0)
+
+  &:hover
+    transform: translateY(-4px)
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15)
+
+.feature-icon
+  font-size: 3rem
+  text-align: center
+  margin-bottom: 1rem
+
+.feature-title
+  font-size: 1.5rem
+  font-weight: 600
+  margin-bottom: 1rem
+  color: var(--text-primary, #212121)
+  text-align: center
+
+.feature-description
+  color: var(--text-secondary, #757575)
+  margin-bottom: 1.5rem
+  line-height: 1.6
+  text-align: center
+
+/* Feature tags */
+.feature-tags
+  display: flex
+  flex-wrap: wrap
+  gap: 0.5rem
+  margin-bottom: 1.5rem
+  justify-content: center
+
+.feature-tag
+  background-color: var(--primary-color, #1976d2)
+  color: white
+  padding: 0.25rem 0.75rem
+  border-radius: 15px
+  font-size: 0.8rem
+  font-weight: 500
+
+/* Feature links */
+.feature-link
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  gap: 0.5rem
+  background-color: var(--accent-color, #ff4081)
+  color: white
+  text-decoration: none
+  padding: 0.75rem 1.5rem
+  border-radius: 25px
+  font-weight: 600
+  transition: all 0.3s ease
+  width: 100%
+
+  &:hover
+    background-color: var(--primary-dark, #1565c0)
+    transform: translateY(-2px)
+
+.link-arrow
+  transition: transform 0.3s ease
+
+.feature-link:hover .link-arrow
+  transform: translateX(4px)
+
+/* Info section */
+.info-section
+  margin-top: 3rem
+
+.info-card
+  background: var(--surface-color, #ffffff)
+  border-radius: 12px
+  padding: 2rem
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1)
+  border-left: 4px solid var(--primary-color, #1976d2)
+
+  h3
+    color: var(--text-primary, #212121)
+    margin-bottom: 1rem
+    font-size: 1.5rem
+
+  p
+    color: var(--text-secondary, #757575)
+    line-height: 1.6
+    margin-bottom: 1rem
+
+  ul
+    color: var(--text-secondary, #757575)
+    line-height: 1.8
+
+    li
+      margin-bottom: 0.5rem
+
+      strong
+        color: var(--text-primary, #212121)
+
+/* Responsive design */
+@media (max-width: 768px)
+  .home-container
+    padding: 1rem
+
+  .welcome-title
+    font-size: 2rem
+
+  .features-grid
+    grid-template-columns: 1fr
+    gap: 1.5rem
+
+  .feature-card
+    padding: 1.5rem
+
+  .welcome-section
+    padding: 1.5rem

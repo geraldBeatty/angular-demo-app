@@ -1,0 +1,220 @@
+<!--
+  TODO-LIST.COMPONENT.HTML - Todo List Template
+  
+  This template demonstrates Angular's new control flow syntax (@if, @for, @empty)
+  and modern form handling. The new control flow provides better performance
+  and cleaner syntax compared to traditional *ngIf and *ngFor directives.
+  
+  Key Angular features demonstrated:
+  - New control flow syntax (@if, @for, @empty)
+  - Two-way data binding with [(ngModel)]
+  - Template reference variables with #ref
+  - Event binding with (click), (keypress), (submit)
+  - Property binding with [class], [value]
+  - Signal interpolation with {{ signal() }}
+  - Form handling and validation
+  - Conditional rendering and loops
+  
+  Related files:
+  - todo-list.component.ts: Component class with todo logic
+  - todo-list.component.sass: Styles for the todo interface
+-->
+
+<div class="todo-container">
+  <!-- Header section -->
+  <header class="todo-header">
+    <h1 class="todo-title">Angular Control Flow Demo</h1>
+    <p class="todo-description">
+      This demo showcases Angular's new control flow syntax (&#64;if, &#64;for, &#64;empty) and
+      modern form handling patterns. See how the new syntax provides better performance and cleaner
+      code.
+    </p>
+  </header>
+
+  <!-- Todo statistics -->
+  <section class="todo-stats">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-number">{{ totalCount() }}</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">{{ activeCount() }}</span>
+        <span class="stat-label">Active</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">{{ completedCount() }}</span>
+        <span class="stat-label">Completed</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Add todo form -->
+  <section class="add-todo-section">
+    <form (submit)="onSubmit($event)" class="add-todo-form">
+      <div class="input-group">
+        <input
+          type="text"
+          [(ngModel)]="newTodoText"
+          (keypress)="onKeyPress($event)"
+          placeholder="Add a new todo..."
+          class="todo-input"
+          name="newTodo"
+          #todoInput
+        />
+        <button type="submit" class="add-button" [disabled]="!newTodoText().trim()">
+          Add Todo
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Filters and controls -->
+  <section class="controls-section">
+    <div class="controls-grid">
+      <!-- Filter controls -->
+      <div class="control-group">
+        <h3>Filter</h3>
+        <div class="filter-buttons">
+          <button
+            class="filter-button"
+            [class.active]="filter() === 'all'"
+            (click)="setFilter('all')"
+            type="button"
+          >
+            All ({{ totalCount() }})
+          </button>
+          <button
+            class="filter-button"
+            [class.active]="filter() === 'active'"
+            (click)="setFilter('active')"
+            type="button"
+          >
+            Active ({{ activeCount() }})
+          </button>
+          <button
+            class="filter-button"
+            [class.active]="filter() === 'completed'"
+            (click)="setFilter('completed')"
+            type="button"
+          >
+            Completed ({{ completedCount() }})
+          </button>
+        </div>
+      </div>
+
+      <!-- Sort controls -->
+      <div class="control-group">
+        <h3>Sort By</h3>
+        <select
+          [value]="sortBy()"
+          (change)="setSortBy($any($event.target).value)"
+          class="sort-select"
+        >
+          <option value="created">Created Date</option>
+          <option value="priority">Priority</option>
+          <option value="alphabetical">Alphabetical</option>
+        </select>
+      </div>
+
+      <!-- Bulk actions -->
+      <div class="control-group">
+        <h3>Actions</h3>
+        <div class="action-buttons">
+          <button
+            class="action-button"
+            (click)="markAllCompleted()"
+            [disabled]="activeCount() === 0"
+            type="button"
+          >
+            Mark All Done
+          </button>
+          <button
+            class="action-button danger"
+            (click)="clearCompleted()"
+            [disabled]="completedCount() === 0"
+            type="button"
+          >
+            Clear Completed
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Todo list -->
+  <section class="todo-list-section">
+    <h2 class="section-title">Todo List</h2>
+    <p class="section-description">
+      This section demonstrates <strong>unidirectional data flow</strong> using child components.
+      Each todo item is now a separate child component that receives data from the parent and emits
+      events back to update the parent's state.
+    </p>
+
+    <!-- Using new @if control flow for conditional rendering -->
+    @if (filteredTodos().length > 0) {
+    <div class="todo-list">
+      <!-- Using new @for control flow for iteration with child components -->
+      @for (todo of filteredTodos(); track todo.id) {
+      <!-- 
+        CHILD COMPONENT USAGE - Demonstrates Unidirectional Data Flow:
+        
+        1. DATA FLOWS DOWN (Parent → Child):
+           - [todo]="convertToTodoItem(todo)" - Parent passes data to child
+           - Child receives data via @Input() todo!: TodoItem
+        
+        2. EVENTS FLOW UP (Child → Parent):
+           - (toggleCompleted)="onTodoToggleCompleted($event)" - Child emits events
+           - (deleteTodo)="onTodoDelete($event)" - Parent handles events
+           - (updateText)="onTodoUpdateText($event)" - Updates parent state
+           - (updatePriority)="onTodoUpdatePriority($event)" - Maintains unidirectional flow
+      -->
+      <app-todo-item
+        [todo]="convertToTodoItem(todo)"
+        (toggleCompleted)="onTodoToggleCompleted($event)"
+        (deleteTodo)="onTodoDelete($event)"
+        (updateText)="onTodoUpdateText($event)"
+        (updatePriority)="onTodoUpdatePriority($event)"
+      ></app-todo-item>
+      }
+    </div>
+    } @else {
+    <!-- Using new @empty control flow for empty state -->
+    <div class="empty-state">
+      <div class="empty-icon">📝</div>
+      <h3>No todos found</h3>
+      <p>
+        @if (filter() === 'all') { Start by adding your first todo above! } @else if (filter() ===
+        'active') { All todos are completed! 🎉 } @else { No completed todos yet. }
+      </p>
+    </div>
+    }
+  </section>
+
+  <!-- Educational section -->
+  <section class="educational">
+    <div class="educational-card">
+      <h3>About New Control Flow</h3>
+      <ul>
+        <li><strong>&#64;if</strong> - Conditional rendering (replaces *ngIf)</li>
+        <li><strong>&#64;for</strong> - Iteration (replaces *ngFor)</li>
+        <li><strong>&#64;empty</strong> - Empty state for loops</li>
+        <li><strong>Better performance</strong> - No directive overhead</li>
+        <li><strong>Cleaner syntax</strong> - More readable templates</li>
+        <li><strong>Type safety</strong> - Better TypeScript integration</li>
+      </ul>
+    </div>
+
+    <div class="educational-card">
+      <h3>Unidirectional Data Flow</h3>
+      <ul>
+        <li><strong>@Input()</strong> - Data flows FROM parent TO child</li>
+        <li><strong>@Output()</strong> - Events flow FROM child TO parent</li>
+        <li><strong>EventEmitters</strong> - Child components emit events</li>
+        <li><strong>Parent handles</strong> - Parent updates state based on events</li>
+        <li><strong>Single source of truth</strong> - Parent owns the data</li>
+        <li><strong>Predictable flow</strong> - Easy to debug and maintain</li>
+      </ul>
+    </div>
+  </section>
+</div>

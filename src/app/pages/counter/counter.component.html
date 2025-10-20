@@ -1,0 +1,169 @@
+<!--
+  COUNTER.COMPONENT.HTML - Counter Demo Template
+  
+  This template demonstrates Angular Signals in action. It shows how signals
+  automatically update the UI when their values change, providing fine-grained
+  reactivity without the need for traditional change detection.
+  
+  Key Angular features demonstrated:
+  - Signal interpolation with {{ count() }}
+  - Computed signal display with {{ doubleCount() }}
+  - Event binding with (click)
+  - Property binding with [value]
+  - Conditional rendering with @if
+  - Signal-based reactive updates
+  - Template expressions and method calls
+  
+  Related files:
+  - counter.component.ts: Component class with signal definitions
+  - counter.component.sass: Styles for the counter interface
+-->
+
+<div class="counter-container">
+  <!-- Header section -->
+  <header class="counter-header">
+    <h1 class="counter-title">Angular Signals Demo</h1>
+    <p class="counter-description">
+      This demo showcases Angular's new Signals feature - a modern reactive primitive for state
+      management that provides fine-grained reactivity and better performance.
+    </p>
+  </header>
+
+  <!-- Main counter display -->
+  <section class="counter-display">
+    <div class="count-value">
+      <span class="count-label">Current Count:</span>
+      <span class="count-number">{{ count() }}</span>
+    </div>
+
+    <!-- Computed values display -->
+    <div class="computed-values">
+      <div class="computed-item">
+        <span class="computed-label">Double:</span>
+        <span class="computed-value">{{ doubleCount() }}</span>
+      </div>
+      <div class="computed-item">
+        <span class="computed-label">Squared:</span>
+        <span class="computed-value">{{ squaredCount() }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Counter controls -->
+  <section class="counter-controls">
+    <h3>Basic Controls</h3>
+    <div class="control-group">
+      <button class="control-button decrement" (click)="decrement()" type="button">
+        -{{ step() }}
+      </button>
+
+      <button class="control-button reset" (click)="reset()" type="button">Reset</button>
+
+      <button class="control-button increment" (click)="increment()" type="button">
+        +{{ step() }}
+      </button>
+    </div>
+  </section>
+
+  <!-- Step control -->
+  <section class="step-control">
+    <h3>Step Control</h3>
+    <div class="step-group">
+      <label for="step-input">Step Size:</label>
+      <input
+        id="step-input"
+        type="number"
+        [value]="step()"
+        (input)="updateStep(+$any($event.target).value)"
+        class="step-input"
+        min="1"
+        max="10"
+      />
+      <div class="step-buttons">
+        <button class="step-button" (click)="updateStep(1)" type="button">1</button>
+        <button class="step-button" (click)="updateStep(5)" type="button">5</button>
+        <button class="step-button" (click)="updateStep(10)" type="button">10</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Advanced operations -->
+  <section class="advanced-controls">
+    <h3>Advanced Operations</h3>
+    <div class="advanced-group">
+      <button class="advanced-button" (click)="double()" type="button">Double (×2)</button>
+
+      <button class="advanced-button" (click)="square()" type="button">Square (×²)</button>
+    </div>
+  </section>
+
+  <!-- Quick set buttons -->
+  <section class="quick-set">
+    <h3>Quick Set</h3>
+    <div class="quick-set-group">
+      @for (value of [0, 10, 25, 50, 100]; track value) {
+      <button class="quick-set-button" (click)="setCount(value)" type="button">
+        {{ value }}
+      </button>
+      }
+    </div>
+  </section>
+
+  <!-- Count information display -->
+  <section class="count-info">
+    <h3>Count Information</h3>
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="info-label">Current:</span>
+        <span class="info-value">{{ countInfo().current }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Step:</span>
+        <span class="info-value">{{ countInfo().step }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Double:</span>
+        <span class="info-value">{{ countInfo().double }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Squared:</span>
+        <span class="info-value">{{ countInfo().squared }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Is Even:</span>
+        <span
+          class="info-value"
+          [class.true]="countInfo().isEven"
+          [class.false]="!countInfo().isEven"
+        >
+          {{ countInfo().isEven ? 'Yes' : 'No' }}
+        </span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Is Positive:</span>
+        <span
+          class="info-value"
+          [class.true]="countInfo().isPositive"
+          [class.false]="!countInfo().isPositive"
+        >
+          {{ countInfo().isPositive ? 'Yes' : 'No' }}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Educational section -->
+  <section class="educational">
+    <div class="educational-card">
+      <h3>About Angular Signals</h3>
+      <ul>
+        <li><strong>Signals</strong> are reactive primitives that hold values</li>
+        <li><strong>Computed signals</strong> automatically update when dependencies change</li>
+        <li><strong>Effects</strong> run side effects when signals change</li>
+        <li><strong>Fine-grained reactivity</strong> - only affected parts of the UI update</li>
+        <li><strong>Better performance</strong> than traditional change detection</li>
+        <li><strong>Simpler state management</strong> without complex patterns</li>
+      </ul>
+    </div>
+  </section>
+</div>

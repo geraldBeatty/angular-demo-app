@@ -1,0 +1,86 @@
+<!--
+  HOME.COMPONENT.HTML - Home Page Template
+  
+  This template displays the welcome page for our Angular demo application.
+  It showcases various Angular template features and provides navigation
+  to the different demo sections.
+  
+  Key Angular features demonstrated:
+  - Signal interpolation with {{ welcomeMessage() }}
+  - Property binding with [routerLink]
+  - Event binding with (click)
+  - New control flow (@for) for rendering feature cards
+  - CSS class binding with [class]
+  - Template expressions and method calls
+  
+  Related files:
+  - home.component.ts: Component class that provides the data and methods
+  - home.component.sass: Styles for this template
+  - app.routes.ts: Routes referenced in the navigation links
+-->
+
+<div class="home-container">
+  <!-- Welcome section -->
+  <section class="welcome-section">
+    <h1 class="welcome-title">{{ welcomeMessage() }}</h1>
+    <p class="welcome-description">
+      This demo application showcases both modern and traditional Angular features. Navigate through
+      the different sections to see Angular 20+ capabilities in action.
+    </p>
+
+    <!-- Interactive button demonstrating event binding -->
+    <button class="welcome-button" (click)="updateWelcomeMessage()" type="button">
+      Click me to update the message! 🎉
+    </button>
+  </section>
+
+  <!-- Features overview section -->
+  <section class="features-section">
+    <h2 class="section-title">Demo Features</h2>
+    <p class="section-description">
+      Each section demonstrates different Angular capabilities and patterns.
+    </p>
+
+    <!-- Feature cards using new @for control flow -->
+    <div class="features-grid">
+      @for (feature of features; track feature.title) {
+      <div class="feature-card">
+        <div class="feature-icon">{{ feature.icon }}</div>
+        <h3 class="feature-title">{{ feature.title }}</h3>
+        <p class="feature-description">{{ feature.description }}</p>
+
+        <!-- Feature tags -->
+        <div class="feature-tags">
+          @for (tag of feature.features; track tag) {
+          <span class="feature-tag">{{ tag }}</span>
+          }
+        </div>
+
+        <!-- Navigation link -->
+        <a [routerLink]="feature.route" class="feature-link" [title]="'Explore ' + feature.title">
+          Explore {{ feature.title }}
+          <span class="link-arrow">→</span>
+        </a>
+      </div>
+      }
+    </div>
+  </section>
+
+  <!-- Angular version info -->
+  <section class="info-section">
+    <div class="info-card">
+      <h3>About This Demo</h3>
+      <p>
+        This application is built with Angular 20.3.0 and demonstrates the evolution from
+        traditional Angular patterns to modern reactive approaches.
+      </p>
+      <ul>
+        <li>
+          <strong>Modern Features:</strong> Signals, new control flow, zoneless change detection
+        </li>
+        <li><strong>Traditional Patterns:</strong> Services, observables, dependency injection</li>
+        <li><strong>Architecture:</strong> Standalone components, lazy loading, modern routing</li>
+      </ul>
+    </div>
+  </section>
+</div>

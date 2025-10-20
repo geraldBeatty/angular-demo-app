@@ -1,0 +1,101 @@
+<!-- 
+  TODO ITEM CHILD COMPONENT TEMPLATE
+  
+  This template demonstrates unidirectional data flow:
+  - Receives data from parent via @Input properties
+  - Emits events back to parent via @Output EventEmitters
+  - Shows local state management with signals
+  - Demonstrates computed signals for derived state
+-->
+
+<div class="todo-item" [class]="completionClass() + ' ' + priorityClass()">
+  <!-- Completion Checkbox -->
+  <div class="todo-checkbox">
+    <input
+      type="checkbox"
+      [checked]="todo.completed"
+      (change)="onToggleCompleted()"
+      class="checkbox"
+      [title]="todo.completed ? 'Mark as pending' : 'Mark as completed'"
+    />
+  </div>
+
+  <!-- Todo Content -->
+  <div class="todo-content">
+    @if (isEditing()) {
+    <!-- Edit Mode: Inline editing -->
+    <div class="edit-mode">
+      <input
+        type="text"
+        [ngModel]="editText()"
+        (ngModelChange)="editText.set($event)"
+        (keydown)="onKeyPress($event)"
+        (blur)="saveEdit()"
+        class="edit-input"
+        placeholder="Enter todo text..."
+        #editInput
+      />
+      <div class="edit-actions">
+        <button (click)="saveEdit()" class="btn-save" title="Save changes">✓</button>
+        <button (click)="cancelEdit()" class="btn-cancel" title="Cancel editing">✕</button>
+      </div>
+    </div>
+    } @else {
+    <!-- Display Mode: Show todo text -->
+    <div class="display-mode">
+      <span
+        class="todo-text"
+        [class.completed]="todo.completed"
+        (dblclick)="startEdit()"
+        title="Double-click to edit"
+      >
+        {{ todo.text }}
+      </span>
+      <div class="todo-meta">
+        <span class="created-date"> Created: {{ todo.createdAt | date : 'short' }} </span>
+      </div>
+    </div>
+    }
+  </div>
+
+  <!-- Priority Selector -->
+  <div class="todo-priority">
+    <select
+      [value]="todo.priority"
+      (change)="onPriorityChange($any($event.target).value)"
+      class="priority-select"
+      title="Change priority"
+    >
+      <option value="low">Low</option>
+      <option value="medium">Medium</option>
+      <option value="high">High</option>
+    </select>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="todo-actions">
+    <button (click)="startEdit()" class="btn-edit" title="Edit todo" [disabled]="isEditing()">
+      ✏️
+    </button>
+    <button (click)="onDelete()" class="btn-delete" title="Delete todo">🗑️</button>
+  </div>
+</div>
+
+<!-- 
+  UNIDIRECTIONAL DATA FLOW EXPLANATION:
+  
+  1. DATA FLOWS DOWN (Parent → Child):
+     - Parent passes todo data via [todo]="todoItem"
+     - Child receives it via @Input() todo!: TodoItem
+     - Child displays the data but cannot modify it directly
+  
+  2. EVENTS FLOW UP (Child → Parent):
+     - Child emits events via @Output() EventEmitters
+     - Parent listens to these events via (eventName)="handler($event)"
+     - Parent updates its state based on the events
+  
+  3. LOCAL STATE:
+     - Child manages its own editing state with signals
+     - This state doesn't affect parent until events are emitted
+     - Demonstrates component encapsulation
+-->

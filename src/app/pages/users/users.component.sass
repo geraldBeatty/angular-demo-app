@@ -1,0 +1,491 @@
+/**
+ * USERS.COMPONENT.SASS - Users Demo Styles
+ * 
+ * This file contains styles for the users demo component.
+ * It provides a modern, interactive interface for demonstrating
+ * HTTP client usage and service integration.
+ * 
+ * Key design features:
+ * - Card-based layout for user display
+ * - Modal dialog for user details
+ * - Loading states and error handling
+ * - Responsive grid system
+ * - Modern typography and spacing
+ * - Interactive hover effects
+ * 
+ * Related files:
+ * - users.component.html: Template that uses these styles
+ * - users.component.ts: Component that applies these styles
+ */
+
+/* Component container */
+.users-container
+  max-width: 1200px
+  margin: 0 auto
+  padding: 2rem 1rem
+
+/* Header section */
+.users-header
+  text-align: center
+  margin-bottom: 2rem
+
+.users-title
+  font-size: 2.5rem
+  font-weight: 700
+  color: var(--text-primary, #212121)
+  margin-bottom: 1rem
+
+.users-description
+  font-size: 1.1rem
+  color: var(--text-secondary, #757575)
+  line-height: 1.6
+  max-width: 600px
+  margin: 0 auto
+
+/* Controls section */
+.controls-section
+  background: var(--surface-color, #ffffff)
+  border-radius: 12px
+  padding: 1.5rem
+  margin-bottom: 2rem
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1)
+  border: 1px solid var(--border-color, #e0e0e0)
+
+.controls-grid
+  display: grid
+  grid-template-columns: 1fr auto
+  gap: 2rem
+  align-items: end
+
+/* Search functionality */
+.search-group
+  label
+    display: block
+    margin-bottom: 0.5rem
+    font-weight: 500
+    color: var(--text-primary, #212121)
+
+.search-input-group
+  position: relative
+  display: flex
+  align-items: center
+
+.search-input
+  flex: 1
+  padding: 0.75rem 1rem
+  padding-right: 3rem
+  border: 2px solid var(--border-color, #e0e0e0)
+  border-radius: 8px
+  font-size: 1rem
+  transition: border-color 0.3s ease
+
+  &:focus
+    outline: none
+    border-color: var(--primary-color, #1976d2)
+
+.clear-search-button
+  position: absolute
+  right: 0.5rem
+  background: none
+  border: none
+  cursor: pointer
+  padding: 0.25rem
+  border-radius: 4px
+  color: var(--text-secondary, #757575)
+  transition: all 0.3s ease
+
+  &:hover:not(:disabled)
+    background-color: var(--background-color, #fafafa)
+    color: var(--text-primary, #212121)
+
+  &:disabled
+    opacity: 0.5
+    cursor: not-allowed
+
+/* Refresh button */
+.refresh-group
+  display: flex
+  align-items: center
+
+.refresh-button
+  padding: 0.75rem 1.5rem
+  background-color: var(--primary-color, #1976d2)
+  color: white
+  border: none
+  border-radius: 8px
+  font-size: 1rem
+  font-weight: 600
+  cursor: pointer
+  transition: all 0.3s ease
+
+  &:hover
+    background-color: var(--primary-dark, #1565c0)
+    transform: translateY(-1px)
+
+/* State sections */
+.state-section
+  margin-bottom: 2rem
+
+/* Loading state */
+.loading-state
+  display: flex
+  flex-direction: column
+  align-items: center
+  justify-content: center
+  padding: 3rem
+  background: var(--surface-color, #ffffff)
+  border-radius: 12px
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1)
+  border: 1px solid var(--border-color, #e0e0e0)
+
+.loading-spinner
+  width: 40px
+  height: 40px
+  border: 4px solid var(--border-color, #e0e0e0)
+  border-top: 4px solid var(--primary-color, #1976d2)
+  border-radius: 50%
+  animation: spin 1s linear infinite
+  margin-bottom: 1rem
+
+@keyframes spin
+  0%
+    transform: rotate(0deg)
+  100%
+    transform: rotate(360deg)
+
+.loading-state p
+  color: var(--text-secondary, #757575)
+  margin: 0
+
+/* Error state */
+.error-state
+  display: flex
+  flex-direction: column
+  align-items: center
+  justify-content: center
+  padding: 3rem
+  background: #ffebee
+  border-radius: 12px
+  border: 1px solid #ffcdd2
+  text-align: center
+
+.error-icon
+  font-size: 3rem
+  margin-bottom: 1rem
+
+.error-state h3
+  color: #c62828
+  margin: 0 0 0.5rem 0
+
+.error-state p
+  color: #d32f2f
+  margin: 0 0 1.5rem 0
+
+.retry-button
+  padding: 0.75rem 1.5rem
+  background-color: #f44336
+  color: white
+  border: none
+  border-radius: 8px
+  font-size: 1rem
+  font-weight: 600
+  cursor: pointer
+  transition: all 0.3s ease
+
+  &:hover
+    background-color: #d32f2f
+    transform: translateY(-1px)
+
+/* Users section */
+.users-section
+  background: var(--surface-color, #ffffff)
+  border-radius: 12px
+  padding: 1.5rem
+  margin-bottom: 2rem
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1)
+  border: 1px solid var(--border-color, #e0e0e0)
+
+.section-title
+  margin: 0 0 1.5rem 0
+  color: var(--text-primary, #212121)
+  font-size: 1.5rem
+  font-weight: 600
+
+/* Users grid */
+.users-grid
+  display: grid
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr))
+  gap: 1.5rem
+
+/* User card */
+.user-card
+  background: var(--background-color, #fafafa)
+  border-radius: 12px
+  padding: 1.5rem
+  border: 1px solid var(--border-color, #e0e0e0)
+  cursor: pointer
+  transition: all 0.3s ease
+
+  &:hover
+    transform: translateY(-2px)
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15)
+    border-color: var(--primary-color, #1976d2)
+
+.user-avatar
+  width: 60px
+  height: 60px
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)
+  border-radius: 50%
+  display: flex
+  align-items: center
+  justify-content: center
+  color: white
+  font-size: 1.5rem
+  font-weight: 700
+  margin-bottom: 1rem
+
+.user-info
+  margin-bottom: 1rem
+
+.user-name
+  font-size: 1.25rem
+  font-weight: 600
+  color: var(--text-primary, #212121)
+  margin: 0 0 0.25rem 0
+
+.user-username
+  color: var(--primary-color, #1976d2)
+  font-weight: 500
+  margin: 0 0 0.5rem 0
+
+.user-email
+  color: var(--text-secondary, #757575)
+  font-size: 0.9rem
+  margin: 0 0 0.5rem 0
+
+.user-company
+  color: var(--text-secondary, #757575)
+  font-size: 0.9rem
+  margin: 0
+
+.user-actions
+  display: flex
+  justify-content: flex-end
+
+.view-details-button
+  padding: 0.5rem 1rem
+  background-color: var(--accent-color, #ff4081)
+  color: white
+  border: none
+  border-radius: 6px
+  font-size: 0.9rem
+  font-weight: 500
+  cursor: pointer
+  transition: all 0.3s ease
+
+  &:hover
+    background-color: #e91e63
+    transform: translateY(-1px)
+
+/* Empty state */
+.empty-state
+  text-align: center
+  padding: 3rem 2rem
+  color: var(--text-secondary, #757575)
+
+.empty-icon
+  font-size: 4rem
+  margin-bottom: 1rem
+
+.empty-state h3
+  margin: 0 0 0.5rem 0
+  color: var(--text-primary, #212121)
+
+.empty-state p
+  margin: 0
+  line-height: 1.6
+
+/* Modal styles */
+.modal-overlay
+  position: fixed
+  top: 0
+  left: 0
+  right: 0
+  bottom: 0
+  background-color: rgba(0, 0, 0, 0.5)
+  display: flex
+  align-items: center
+  justify-content: center
+  z-index: 1000
+  padding: 2rem
+
+.modal-content
+  background: var(--surface-color, #ffffff)
+  border-radius: 12px
+  max-width: 600px
+  width: 100%
+  max-height: 80vh
+  overflow-y: auto
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3)
+
+.modal-header
+  display: flex
+  justify-content: space-between
+  align-items: center
+  padding: 1.5rem
+  border-bottom: 1px solid var(--border-color, #e0e0e0)
+
+.modal-title
+  margin: 0
+  color: var(--text-primary, #212121)
+  font-size: 1.5rem
+  font-weight: 600
+
+.close-button
+  background: none
+  border: none
+  font-size: 1.5rem
+  cursor: pointer
+  color: var(--text-secondary, #757575)
+  padding: 0.25rem
+  border-radius: 4px
+  transition: all 0.3s ease
+
+  &:hover
+    background-color: var(--background-color, #fafafa)
+    color: var(--text-primary, #212121)
+
+.modal-body
+  padding: 1.5rem
+
+/* User details */
+.user-details-section
+  margin-bottom: 2rem
+
+  &:last-child
+    margin-bottom: 0
+
+.user-details-avatar
+  width: 80px
+  height: 80px
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)
+  border-radius: 50%
+  display: flex
+  align-items: center
+  justify-content: center
+  color: white
+  font-size: 2rem
+  font-weight: 700
+  margin-bottom: 1rem
+
+.user-details-info
+  h3
+    margin: 0 0 0.5rem 0
+    color: var(--text-primary, #212121)
+    font-size: 1.5rem
+
+  p
+    margin: 0 0 0.25rem 0
+    color: var(--text-secondary, #757575)
+
+.user-details-username
+  color: var(--primary-color, #1976d2)
+  font-weight: 500
+
+.user-details-section h4
+  margin: 0 0 0.5rem 0
+  color: var(--text-primary, #212121)
+  font-size: 1.1rem
+  font-weight: 600
+
+.user-details-section p
+  margin: 0 0 0.5rem 0
+  color: var(--text-secondary, #757575)
+  line-height: 1.6
+
+.company-bs
+  font-style: italic
+
+/* Posts list */
+.posts-list
+  display: flex
+  flex-direction: column
+  gap: 1rem
+
+.post-item
+  background: var(--background-color, #fafafa)
+  border-radius: 8px
+  padding: 1rem
+  border: 1px solid var(--border-color, #e0e0e0)
+
+.post-title
+  margin: 0 0 0.5rem 0
+  color: var(--text-primary, #212121)
+  font-size: 1rem
+  font-weight: 600
+
+.post-body
+  margin: 0
+  color: var(--text-secondary, #757575)
+  line-height: 1.6
+  font-size: 0.9rem
+
+.no-posts
+  color: var(--text-secondary, #757575)
+  font-style: italic
+  margin: 0
+
+/* Educational section */
+.educational
+  margin-top: 2rem
+
+.educational-card
+  background: var(--surface-color, #ffffff)
+  border-radius: 12px
+  padding: 2rem
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1)
+  border-left: 4px solid var(--primary-color, #1976d2)
+
+  h3
+    color: var(--text-primary, #212121)
+    margin-bottom: 1rem
+    font-size: 1.25rem
+
+  ul
+    color: var(--text-secondary, #757575)
+    line-height: 1.8
+
+    li
+      margin-bottom: 0.5rem
+
+      strong
+        color: var(--text-primary, #212121)
+
+/* Responsive design */
+@media (max-width: 768px)
+  .users-container
+    padding: 1rem
+
+  .users-title
+    font-size: 2rem
+
+  .controls-grid
+    grid-template-columns: 1fr
+    gap: 1rem
+
+  .users-grid
+    grid-template-columns: 1fr
+
+  .modal-overlay
+    padding: 1rem
+
+  .modal-content
+    max-height: 90vh
+
+  .user-card
+    padding: 1rem
+
+  .user-details-avatar
+    width: 60px
+    height: 60px
+    font-size: 1.5rem

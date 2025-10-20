@@ -1,0 +1,316 @@
+/**
+ * COUNTER.COMPONENT.SASS - Counter Demo Styles
+ * 
+ * This file contains styles for the counter demo component.
+ * It provides a modern, interactive interface for demonstrating
+ * Angular Signals functionality.
+ * 
+ * Key design features:
+ * - Card-based layout for different sections
+ * - Interactive buttons with hover effects
+ * - Responsive grid system
+ * - Color-coded information display
+ * - Modern typography and spacing
+ * 
+ * Related files:
+ * - counter.component.html: Template that uses these styles
+ * - counter.component.ts: Component that applies these styles
+ */
+
+/* Component container */
+.counter-container
+  max-width: 800px
+  margin: 0 auto
+  padding: 2rem 1rem
+
+/* Header section */
+.counter-header
+  text-align: center
+  margin-bottom: 3rem
+
+.counter-title
+  font-size: 2.5rem
+  font-weight: 700
+  color: var(--text-primary, #212121)
+  margin-bottom: 1rem
+
+.counter-description
+  font-size: 1.1rem
+  color: var(--text-secondary, #757575)
+  line-height: 1.6
+  max-width: 600px
+  margin: 0 auto
+
+/* Counter display */
+.counter-display
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)
+  border-radius: 16px
+  padding: 2rem
+  text-align: center
+  color: white
+  margin-bottom: 2rem
+  box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3)
+
+.count-value
+  margin-bottom: 1.5rem
+
+.count-label
+  display: block
+  font-size: 1.2rem
+  opacity: 0.9
+  margin-bottom: 0.5rem
+
+.count-number
+  font-size: 4rem
+  font-weight: 700
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3)
+
+.computed-values
+  display: flex
+  justify-content: center
+  gap: 2rem
+  flex-wrap: wrap
+
+.computed-item
+  background: rgba(255, 255, 255, 0.2)
+  padding: 1rem 1.5rem
+  border-radius: 12px
+  backdrop-filter: blur(10px)
+
+.computed-label
+  display: block
+  font-size: 0.9rem
+  opacity: 0.8
+  margin-bottom: 0.25rem
+
+.computed-value
+  font-size: 1.5rem
+  font-weight: 600
+
+/* Control sections */
+.counter-controls,
+.step-control,
+.advanced-controls,
+.quick-set,
+.count-info
+  background: var(--surface-color, #ffffff)
+  border-radius: 12px
+  padding: 1.5rem
+  margin-bottom: 1.5rem
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1)
+  border: 1px solid var(--border-color, #e0e0e0)
+
+  h3
+    margin: 0 0 1rem 0
+    color: var(--text-primary, #212121)
+    font-size: 1.25rem
+    font-weight: 600
+
+/* Basic controls */
+.control-group
+  display: flex
+  justify-content: center
+  gap: 1rem
+  flex-wrap: wrap
+
+.control-button
+  padding: 0.75rem 1.5rem
+  border: none
+  border-radius: 8px
+  font-size: 1.1rem
+  font-weight: 600
+  cursor: pointer
+  transition: all 0.3s ease
+  min-width: 80px
+
+  &.increment
+    background-color: #4caf50
+    color: white
+
+    &:hover
+      background-color: #45a049
+      transform: translateY(-2px)
+
+  &.decrement
+    background-color: #f44336
+    color: white
+
+    &:hover
+      background-color: #da190b
+      transform: translateY(-2px)
+
+  &.reset
+    background-color: #ff9800
+    color: white
+
+    &:hover
+      background-color: #e68900
+      transform: translateY(-2px)
+
+/* Step control */
+.step-group
+  display: flex
+  align-items: center
+  gap: 1rem
+  flex-wrap: wrap
+  justify-content: center
+
+  label
+    font-weight: 500
+    color: var(--text-primary, #212121)
+
+.step-input
+  padding: 0.5rem
+  border: 2px solid var(--border-color, #e0e0e0)
+  border-radius: 6px
+  font-size: 1rem
+  width: 80px
+  text-align: center
+
+  &:focus
+    outline: none
+    border-color: var(--primary-color, #1976d2)
+
+.step-buttons
+  display: flex
+  gap: 0.5rem
+
+.step-button
+  padding: 0.5rem 1rem
+  border: 2px solid var(--primary-color, #1976d2)
+  background-color: transparent
+  color: var(--primary-color, #1976d2)
+  border-radius: 6px
+  cursor: pointer
+  transition: all 0.3s ease
+
+  &:hover
+    background-color: var(--primary-color, #1976d2)
+    color: white
+
+/* Advanced controls */
+.advanced-group
+  display: flex
+  justify-content: center
+  gap: 1rem
+  flex-wrap: wrap
+
+.advanced-button
+  padding: 0.75rem 1.5rem
+  background-color: var(--accent-color, #ff4081)
+  color: white
+  border: none
+  border-radius: 8px
+  font-size: 1rem
+  font-weight: 600
+  cursor: pointer
+  transition: all 0.3s ease
+
+  &:hover
+    background-color: #e91e63
+    transform: translateY(-2px)
+
+/* Quick set buttons */
+.quick-set-group
+  display: flex
+  justify-content: center
+  gap: 0.5rem
+  flex-wrap: wrap
+
+.quick-set-button
+  padding: 0.5rem 1rem
+  background-color: var(--primary-color, #1976d2)
+  color: white
+  border: none
+  border-radius: 6px
+  cursor: pointer
+  transition: all 0.3s ease
+  font-weight: 500
+
+  &:hover
+    background-color: var(--primary-dark, #1565c0)
+    transform: translateY(-1px)
+
+/* Count information */
+.info-grid
+  display: grid
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr))
+  gap: 1rem
+
+.info-item
+  display: flex
+  justify-content: space-between
+  align-items: center
+  padding: 0.75rem
+  background-color: var(--background-color, #fafafa)
+  border-radius: 8px
+
+.info-label
+  font-weight: 500
+  color: var(--text-secondary, #757575)
+
+.info-value
+  font-weight: 600
+  color: var(--text-primary, #212121)
+
+  &.true
+    color: #4caf50
+
+  &.false
+    color: #f44336
+
+/* Educational section */
+.educational
+  margin-top: 2rem
+
+.educational-card
+  background: var(--surface-color, #ffffff)
+  border-radius: 12px
+  padding: 2rem
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1)
+  border-left: 4px solid var(--primary-color, #1976d2)
+
+  h3
+    color: var(--text-primary, #212121)
+    margin-bottom: 1rem
+    font-size: 1.25rem
+
+  ul
+    color: var(--text-secondary, #757575)
+    line-height: 1.8
+
+    li
+      margin-bottom: 0.5rem
+
+      strong
+        color: var(--text-primary, #212121)
+
+/* Responsive design */
+@media (max-width: 768px)
+  .counter-container
+    padding: 1rem
+
+  .counter-title
+    font-size: 2rem
+
+  .count-number
+    font-size: 3rem
+
+  .computed-values
+    flex-direction: column
+    gap: 1rem
+
+  .control-group
+    flex-direction: column
+    align-items: center
+
+  .step-group
+    flex-direction: column
+    align-items: center
+
+  .advanced-group
+    flex-direction: column
+    align-items: center
+
+  .info-grid
+    grid-template-columns: 1fr
